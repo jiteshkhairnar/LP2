@@ -1,0 +1,185 @@
+
+# Python Program
+
+#python
+# ============================================================
+# AI Expert System for Hospital and Medical Facilities
+# SPPU TE AI - LP II Practical
+# Concepts Used:
+# 1. Expert System
+# 2. Knowledge Base
+# 3. Rule-Based System
+# 4. Inference Engine
+# 5. Forward Chaining
+# ============================================================
+
+# ------------------------------
+# Function to display heading
+# ------------------------------
+def display_heading():
+
+    print("\n================================================")
+    print("      HOSPITAL EXPERT SYSTEM USING AI")
+    print("================================================")
+
+
+# ------------------------------
+# Knowledge Base
+# ------------------------------
+# Symptoms are stored as facts.
+# The system uses these facts for decision making.
+# ------------------------------
+def get_symptoms():
+
+    print("\nEnter Patient Symptoms (yes/no):\n")
+
+    symptoms = {
+        "fever": input("Do you have Fever? : ").lower(),
+        "cough": input("Do you have Cough? : ").lower(),
+        "cold": input("Do you have Cold? : ").lower(),
+        "headache": input("Do you have Headache? : ").lower(),
+        "vomiting": input("Do you have Vomiting? : ").lower(),
+        "stomach_pain": input("Do you have Stomach Pain? : ").lower(),
+        "chest_pain": input("Do you have Chest Pain? : ").lower(),
+        "breathing_problem": input("Do you have Breathing Problem? : ").lower()
+    }
+
+    return symptoms
+
+
+# ------------------------------
+# Inference Engine
+# ------------------------------
+# This function applies IF-THEN rules.
+# It checks symptoms and identifies disease.
+# ------------------------------
+def diagnose(symptoms):
+
+    print("\n================================================")
+    print("               DIAGNOSIS REPORT")
+    print("================================================\n")
+
+    # -------------------------------------------------
+    # Rule 1
+    # IF Fever AND Cough AND Cold
+    # THEN Flu/Viral Fever
+    # -------------------------------------------------
+    if (symptoms["fever"] == "yes" and
+        symptoms["cough"] == "yes" and
+        symptoms["cold"] == "yes"):
+
+        print("Possible Disease : FLU / VIRAL FEVER")
+        print("Department        : General Medicine")
+        print("Recommended Doctor: General Physician")
+
+    # -------------------------------------------------
+    # Rule 2
+    # IF Chest Pain AND Breathing Problem
+    # THEN Heart Disease
+    # -------------------------------------------------
+    elif (symptoms["chest_pain"] == "yes" and
+          symptoms["breathing_problem"] == "yes"):
+
+        print("Possible Disease : HEART DISEASE")
+        print("Department        : Cardiology")
+        print("Recommended Doctor: Cardiologist")
+
+    # -------------------------------------------------
+    # Rule 3
+    # IF Headache AND Vomiting
+    # THEN Migraine
+    # -------------------------------------------------
+    elif (symptoms["headache"] == "yes" and
+          symptoms["vomiting"] == "yes"):
+
+        print("Possible Disease : MIGRAINE")
+        print("Department        : Neurology")
+        print("Recommended Doctor: Neurologist")
+
+    # -------------------------------------------------
+    # Rule 4
+    # IF Stomach Pain AND Vomiting
+    # THEN Food Poisoning
+    # -------------------------------------------------
+    elif (symptoms["stomach_pain"] == "yes" and
+          symptoms["vomiting"] == "yes"):
+
+        print("Possible Disease : FOOD POISONING")
+        print("Department        : Gastroenterology")
+        print("Recommended Doctor: Gastro Specialist")
+
+    # -------------------------------------------------
+    # Rule 5
+    # IF Fever AND Headache
+    # THEN Infection
+    # -------------------------------------------------
+    elif (symptoms["fever"] == "yes" and
+          symptoms["headache"] == "yes"):
+
+        print("Possible Disease : INFECTION")
+        print("Department        : Internal Medicine")
+        print("Recommended Doctor: Physician")
+
+    # -------------------------------------------------
+    # If no rules match
+    # -------------------------------------------------
+    else:
+
+        print("Disease could not be identified.")
+        print("Please consult hospital staff.")
+
+
+# ------------------------------
+# Main Program
+# ------------------------------
+# Execution starts from here.
+# ------------------------------
+def main():
+
+    # Display title
+    display_heading()
+
+    # Get symptoms from patient
+    patient_symptoms = get_symptoms()
+
+    # Diagnose disease using AI rules
+    diagnose(patient_symptoms)
+
+    print("\n================================================")
+    print("             THANK YOU")
+    print("================================================")
+
+
+# Calling main function
+main()
+
+
+
+# Sample Output
+'''=
+================================================
+      HOSPITAL EXPERT SYSTEM USING AI
+================================================
+
+Enter Patient Symptoms (yes/no):
+
+Do you have Fever? : yes
+Do you have Cough? : yes
+Do you have Cold? : yes
+Do you have Headache? : no
+Do you have Vomiting? : no
+Do you have Stomach Pain? : no
+Do you have Chest Pain? : no
+Do you have Breathing Problem? : no
+
+================================================
+               DIAGNOSIS REPORT
+================================================
+
+Possible Disease : FLU / VIRAL FEVER
+Department        : General Medicine
+Recommended Doctor: General Physician
+
+================================================
+             THANK YOU
+================================================'''
